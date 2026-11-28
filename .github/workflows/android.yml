@@ -25,10 +25,11 @@ jobs:
         with:
           version: 10.34.9
 
+      # No `cache: pnpm` until pnpm-lock.yaml is committed — setup-node fails
+      # hard when the cache key file is missing.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
 
       - uses: actions/setup-java@v4
         with:

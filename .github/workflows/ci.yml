@@ -21,10 +21,11 @@ jobs:
         with:
           version: 10.34.9
 
+      # No `cache: pnpm` until pnpm-lock.yaml is committed — setup-node fails
+      # hard when the cache key file is missing.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
 
       # TODO(lockfile): pnpm-lock.yaml is not in the repository yet, so the
       # frozen-lockfile install is temporarily disabled. Commit the lockfile
