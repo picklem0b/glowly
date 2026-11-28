@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Glowly",
+    "slug": "glowly",
+    "version": "0.1.0",
+    "scheme": "glowly",
+    "orientation": "portrait",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.glowly.app"
+    },
+    "ios": {
+      "bundleIdentifier": "com.glowly.app",
+      "supportsTablet": false
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
