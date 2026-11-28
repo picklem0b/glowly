@@ -1,0 +1,16 @@
+{
+  "name": "glowly",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "mobile": "pnpm --filter @glowly/mobile start"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}
