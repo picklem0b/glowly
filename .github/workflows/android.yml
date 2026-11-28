@@ -61,24 +61,25 @@ jobs:
           EXPO_NO_TELEMETRY: "1"
 
       # Expo's generated gradle signs the release build with signingConfigs.debug,
-      # which is `storeFile file('debug.keystore')` — resolved from app/, and
-      # prebuild ships React Native's template key there. Overwriting that exact
-      # file is the whole signing setup: no gradle patching, and the key stays
-      # stable across builds as long as ANDROID_KEYSTORE_BASE64 is set.
+      # which is `storeFile file('debug.keystore')` — resolved from app/. Prebuild
+      # ships React Native's template key at that path, so we replace the file:
+      # deleting it first avoids keytool prompting to overwrite the existing
+      # androiddebugkey entry (which fails with stdin closed).
       - name: Provide signing keystore
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
           KEYSTORE="apps/mobile/android/app/debug.keystore"
+          rm -f "$KEYSTORE"
           if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ]; then
             printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE"
             echo "Signing with the project keystore from ANDROID_KEYSTORE_BASE64."
           else
-            keytool -genkeypair -v -keystore "$KEYSTORE" \
+            keytool -genkeypair -noprompt -keystore "$KEYSTORE" \
               -storepass android -keypass android -alias androiddebugkey \
               -keyalg RSA -keysize 2048 -validity 10000 \
               -dname "CN=Glowly, OU=Mobile, O=Glowly, L=Johannesburg, C=ZA"
-            echo "::warning title=Throwaway keystore::ANDROID_KEYSTORE_BASE64 is not set, so this APK is signed with a key generated on every run. Devices will refuse to update it in place. Add the secret before handing this APK to anyone."
+            echo "::warning::ANDROID_KEYSTORE_BASE64 is not set — this APK is signed with a key generated on every run, so devices will refuse in-place updates. Add the secret before handing it to anyone."
           fi
 
       - name: Build release APK
