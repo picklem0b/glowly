@@ -1,0 +1,11 @@
+{
+  "extends": "@glowly/config/tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    // Drizzle's builder types index into records internally, so this flag turns
+    // `table.staffId` into `... | undefined` and breaks every index/constraint
+    // callback. Kept on everywhere else in the workspace.
+    "noUncheckedIndexedAccess": false
+  },
+  "include": ["src/**/*.ts", "drizzle.config.ts"]
+}
